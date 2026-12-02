@@ -1,7 +1,8 @@
 name: Zentra audit validation
 on:
   push:
-    branches: ['audit/**']
+    branches: [main, develop, 'audit/**']
+  pull_request:
 permissions:
   contents: read
 jobs:
