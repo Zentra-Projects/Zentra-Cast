@@ -17,7 +17,7 @@ export async function fetchPlaylistText(url: string, signal?: AbortSignal, timeo
   else signal?.addEventListener('abort', abort, { once: true });
   const timer = setTimeout(abort, timeoutMs);
   try {
-    const response = await fetch(url, { signal: controller.signal, mode: 'cors', cache: 'no-cache' });
+    const response = await fetch(url, { signal: controller.signal, mode: 'cors', cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' });
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const size = Number(response.headers.get('content-length') || 0);
     if (size > MAX_PLAYLIST_BYTES) throw new Error('Playlist excede 12 MB');
@@ -42,7 +42,7 @@ export async function fetchPlaylistText(url: string, signal?: AbortSignal, timeo
         reader.releaseLock();
       }
     } else {
-      text = await response.text();
+      throw new Error('Resposta sem fluxo de leitura seguro.');
     }
     text = text.replace(/^\uFEFF/, '');
     if (text.length > MAX_PLAYLIST_BYTES || !(/^\s*#EXTM3U\b/.test(text) || /^#EXTINF:/m.test(text))) {

@@ -74,3 +74,5 @@ test('failover aceita fonte alternativa quando um espelho falha', async () => {
     globalThis.window = previousWindow;
   }
 });
+
+test("download does not send credentials or referrer", async () => { const previous = globalThis.fetch; try { globalThis.fetch = async (url, options) => { assert.equal(options.credentials, "omit"); assert.equal(options.referrerPolicy, "no-referrer"); return new Response(playlist); }; await fetchPlaylistText("https://playlist.example/list.m3u"); } finally { globalThis.fetch = previous; } });
